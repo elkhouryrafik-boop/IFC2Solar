@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solar Analysis &mdash; IFC2Solar Test Box</title>
+<script src="https://cdn.plot.ly/plotly-2.27.0.min.js" charset="utf-8"></script>
+<style>
+  :root { --bg:#0f1419; --card:#1a2029; --ink:#e9edf1; --muted:#9aa6b2;
+          --accent:#f4a259; --line:#2a323d; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+         background:var(--bg); color:var(--ink); line-height:1.5; }
+  header { padding:32px 24px; background:linear-gradient(135deg,#1a2029,#243140);
+           border-bottom:3px solid var(--accent); }
+  header h1 { margin:0 0 4px; font-size:26px; }
+  header .sub { color:var(--muted); font-size:14px; }
+  .wrap { max-width:1180px; margin:0 auto; padding:24px; }
+  .grid { display:grid; gap:16px; }
+  .cards { grid-template-columns: repeat(auto-fit, minmax(180px,1fr)); }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px; }
+  .stat .v { font-size:28px; font-weight:700; color:var(--accent); }
+  .stat .l { color:var(--muted); font-size:13px; text-transform:uppercase; letter-spacing:.04em; }
+  h2 { font-size:19px; margin:28px 0 12px; border-left:4px solid var(--accent); padding-left:10px; }
+  .chart { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:8px; margin-bottom:18px; }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  @media (max-width: 880px){ .two { grid-template-columns:1fr; } }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th, td { padding:7px 9px; text-align:right; border-bottom:1px solid var(--line); }
+  th:first-child, td:first-child { text-align:left; }
+  th { color:var(--muted); text-transform:uppercase; font-size:11px; letter-spacing:.04em; position:sticky; top:0; background:var(--card); }
+  .tablewrap { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px; max-height:560px; overflow:auto; }
+  .heat { color:#1a1a1a; font-weight:600; border-radius:4px; padding:2px 8px; display:inline-block; min-width:54px; }
+  .pill { font-size:11px; padding:2px 8px; border-radius:999px; background:#2a323d; color:var(--muted); }
+  .win { color:var(--accent); }
+  ul.clean { list-style:none; padding:0; margin:0; }
+  ul.clean li { display:flex; justify-content:space-between; padding:5px 0; border-bottom:1px solid var(--line); }
+  ul.clean li span.g { color:var(--muted); font-size:12px; }
+  footer { color:var(--muted); font-size:12px; padding:24px; text-align:center; }
+  code { background:#11161d; padding:2px 6px; border-radius:5px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap" style="padding:0;">
+    <h1>&#9728; Solar Analysis &mdash; IFC2Solar Test Box</h1>
+    <div class="sub">
+      simple_box.ifc &middot; lat 41.3874, lon 2.1686
+      &middot; Europe/Madrid &middot; year 2025
+      &middot; albedo 0.2 &middot; timestep 1.0h
+      &middot; resolution medium &middot; shading on
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="grid cards">
+    <div class="card stat"><div class="v">398.4 MWh</div><div class="l">Total incident / yr</div></div>
+    <div class="card stat"><div class="v">1,315</div><div class="l">Mean kWh/m&sup2;/yr</div></div>
+    <div class="card stat"><div class="v">303.0 m²</div><div class="l">Analyzed area</div></div>
+    <div class="card stat"><div class="v">6</div><div class="l">Surfaces</div></div>
+    <div class="card stat"><div class="v">1</div><div class="l">Windows</div></div>
+    <div class="card stat"><div class="v">2.8 MWh</div><div class="l">Glazing solar gain / yr</div></div>
+  </div>
+
+  <h2>Monthly radiation by orientation</h2>
+  <div class="chart" id="chart-monthly"></div>
+
+  <div class="two">
+    <div>
+      <h2>Solar rose</h2>
+      <div class="chart" id="chart-rose"></div>
+    </div>
+    <div>
+      <h2>Energy split</h2>
+      <div class="chart" id="chart-pie"></div>
+    </div>
+  </div>
+
+  <h2>3D surface map</h2>
+  <div class="chart" id="chart-3d" style="height:520px;"></div>
+
+  <div class="two">
+    <div>
+      <h2>Top 10 solar surfaces</h2>
+      <div class="card">
+        <ul class="clean">
+          
+          <li><span>IfcSlab-109 <span class="g">(Roof)</span></span><span>1,888 kWh/m&sup2;</span></li>
+          
+          <li><span>IfcWall-37 <span class="g">(South)</span></span><span>1,545 kWh/m&sup2;</span></li>
+          
+          <li><span>IfcWindow-124 <span class="g">(Window)</span></span><span>1,545 kWh/m&sup2;</span></li>
+          
+          <li><span>IfcWall-82 <span class="g">(East)</span></span><span>1,071 kWh/m&sup2;</span></li>
+          
+          <li><span>IfcWall-67 <span class="g">(West)</span></span><span>1,071 kWh/m&sup2;</span></li>
+          
+          <li><span>IfcWall-52 <span class="g">(North)</span></span><span>412 kWh/m&sup2;</span></li>
+          
+        </ul>
+      </div>
+    </div>
+    <div>
+      <h2>Most shaded surfaces</h2>
+      <div class="card">
+        
+        <p class="g" style="color:var(--muted)">No significant self-shading detected (or shading skipped).</p>
+        
+      </div>
+    </div>
+  </div>
+
+  <h2>Per-surface radiation</h2>
+  <div class="tablewrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Surface</th><th>Type</th><th>Group</th><th>Azimuth</th><th>Tilt</th>
+          <th>Area (m&sup2;)</th><th>kWh/m&sup2;/yr</th><th>Total kWh/yr</th>
+          <th>Shading</th><th>Glazing gain</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+        <tr>
+          <td>IfcSlab-109</td>
+          <td>IfcSlab</td>
+          <td>Roof</td>
+          <td>0° (N)</td>
+          <td>0°</td>
+          <td>100.0</td>
+          <td><span class="heat" style="background:rgb(215,48,31)">1,888</span></td>
+          <td>188,832</td>
+          <td>0.0%</td>
+          <td>&mdash;</td>
+        </tr>
+        
+        <tr>
+          <td>IfcWall-37</td>
+          <td>IfcWall</td>
+          <td>South</td>
+          <td>180° (S)</td>
+          <td>90°</td>
+          <td>50.0</td>
+          <td><span class="heat" style="background:rgb(224,94,67)">1,545</span></td>
+          <td>77,247</td>
+          <td>0.0%</td>
+          <td>&mdash;</td>
+        </tr>
+        
+        <tr>
+          <td>IfcWindow-124 <span class="pill win">window</span></td>
+          <td>IfcWindow</td>
+          <td>Window</td>
+          <td>180° (S)</td>
+          <td>90°</td>
+          <td>3.0</td>
+          <td><span class="heat" style="background:rgb(224,94,67)">1,545</span></td>
+          <td>4,635</td>
+          <td>0.0%</td>
+          <td>2,781 kWh</td>
+        </tr>
+        
+        <tr>
+          <td>IfcWall-82</td>
+          <td>IfcWall</td>
+          <td>East</td>
+          <td>90° (E)</td>
+          <td>90°</td>
+          <td>50.0</td>
+          <td><span class="heat" style="background:rgb(237,158,117)">1,071</span></td>
+          <td>53,561</td>
+          <td>0.0%</td>
+          <td>&mdash;</td>
+        </tr>
+        
+        <tr>
+          <td>IfcWall-67</td>
+          <td>IfcWall</td>
+          <td>West</td>
+          <td>270° (W)</td>
+          <td>90°</td>
+          <td>50.0</td>
+          <td><span class="heat" style="background:rgb(237,158,117)">1,071</span></td>
+          <td>53,541</td>
+          <td>0.0%</td>
+          <td>&mdash;</td>
+        </tr>
+        
+        <tr>
+          <td>IfcWall-52</td>
+          <td>IfcWall</td>
+          <td>North</td>
+          <td>0° (N)</td>
+          <td>90°</td>
+          <td>50.0</td>
+          <td><span class="heat" style="background:rgb(255,247,188)">412</span></td>
+          <td>20,594</td>
+          <td>0.0%</td>
+          <td>&mdash;</td>
+        </tr>
+        
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+<footer>
+  Generated by <code>ifc2solar v0.1.0</code> &middot;
+  Clear-sky model (pvlib Ineichen) &middot; isotropic diffuse &middot;
+  results are clear-sky upper-bound estimates, not weather-corrected (TMY).
+</footer>
+
+<script>
+  var cfg = {responsive:true, displaylogo:false};
+  var monthly = {"data": [{"type": "bar", "name": "Roof", "x": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], "y": [78.0, 99.4, 156.9, 195.8, 233.3, 238.1, 237.1, 209.8, 163.8, 123.9, 83.0, 69.2], "marker": {"color": "#f4a259"}}, {"type": "bar", "name": "South", "x": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], "y": [150.7, 139.3, 149.4, 121.2, 100.9, 86.8, 94.7, 113.8, 134.1, 153.8, 148.0, 152.3], "marker": {"color": "#e76f51"}}, {"type": "bar", "name": "East", "x": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], "y": [51.5, 61.0, 91.4, 108.7, 124.0, 124.4, 124.3, 114.1, 93.5, 76.0, 54.2, 48.0], "marker": {"color": "#f4d35e"}}, {"type": "bar", "name": "West", "x": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], "y": [51.4, 61.2, 91.7, 108.6, 124.4, 124.2, 124.2, 113.9, 93.6, 75.5, 54.5, 47.5], "marker": {"color": "#2a9d8f"}}, {"type": "bar", "name": "North", "x": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], "y": [15.8, 20.3, 31.1, 39.8, 54.1, 60.4, 57.6, 45.1, 33.1, 24.8, 16.5, 13.3], "marker": {"color": "#264653"}}, {"type": "bar", "name": "Window", "x": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], "y": [150.7, 139.3, 149.4, 121.2, 100.9, 86.8, 94.7, 113.8, 134.1, 153.8, 148.0, 152.3], "marker": {"color": "#8ecae6"}}], "layout": {"barmode": "group", "title": "Monthly incident radiation by orientation", "xaxis": {"title": "Month"}, "yaxis": {"title": "kWh/m\u00b2"}, "legend": {"orientation": "h"}, "margin": {"t": 50}}};
+  var rose = {"data": [{"type": "barpolar", "r": [412.0, 0.0, 1071.0, 0.0, 1545.0, 0.0, 1071.0, 0.0], "theta": ["N", "NE", "E", "SE", "S", "SW", "W", "NW"], "marker": {"color": [412.0, 0.0, 1071.0, 0.0, 1545.0, 0.0, 1071.0, 0.0], "colorscale": "YlOrRd"}, "name": "kWh/m\u00b2"}], "layout": {"title": "Solar rose \u2014 annual radiation by facade orientation", "polar": {"angularaxis": {"direction": "clockwise", "rotation": 90}}, "margin": {"t": 50}}};
+  var pie = {"data": [{"type": "pie", "labels": ["Roof", "South", "East", "West", "North", "Window"], "values": [188832.0, 77247.0, 53561.0, 53541.0, 20594.0, 4635.0], "marker": {"colors": ["#f4a259", "#e76f51", "#f4d35e", "#2a9d8f", "#264653", "#8ecae6"]}, "hole": 0.4}], "layout": {"title": "Annual incident energy split (kWh)", "margin": {"t": 50}}};
+  var scatter3d = {"data": [{"type": "scatter3d", "mode": "markers", "x": [5.000000000000001, 5.000000000000001, 5.0, 10.0, 0.0, 5.000000000000001], "y": [5.000000000000001, 0.0, -0.01, 5.000000000000001, 5.000000000000001, 10.0], "z": [5.0, 2.5000000000000004, 1.75, 2.5000000000000004, 2.5000000000000004, 2.5000000000000004], "text": ["IfcSlab-109<br>1,888 kWh/m\u00b2", "IfcWall-37<br>1,545 kWh/m\u00b2", "IfcWindow-124<br>1,545 kWh/m\u00b2", "IfcWall-82<br>1,071 kWh/m\u00b2", "IfcWall-67<br>1,071 kWh/m\u00b2", "IfcWall-52<br>412 kWh/m\u00b2"], "hoverinfo": "text", "marker": {"size": 6, "color": [1888.0, 1545.0, 1545.0, 1071.0, 1071.0, 412.0], "colorscale": "YlOrRd", "colorbar": {"title": "kWh/m\u00b2"}, "showscale": true}}], "layout": {"title": "Surface positions colored by annual radiation", "scene": {"xaxis": {"title": "East (m)"}, "yaxis": {"title": "North (m)"}, "zaxis": {"title": "Up (m)"}, "aspectmode": "data"}, "margin": {"t": 50, "l": 0, "r": 0, "b": 0}}};
+  var dark = {paper_bgcolor:'rgba(0,0,0,0)', plot_bgcolor:'rgba(0,0,0,0)',
+              font:{color:'#e9edf1'}};
+  function merge(layout){ return Object.assign({}, layout, dark); }
+  Plotly.newPlot('chart-monthly', monthly.data, merge(monthly.layout), cfg);
+  Plotly.newPlot('chart-rose', rose.data, merge(rose.layout), cfg);
+  Plotly.newPlot('chart-pie', pie.data, merge(pie.layout), cfg);
+  Plotly.newPlot('chart-3d', scatter3d.data, merge(scatter3d.layout), cfg);
+</script>
+</body>
+</html>
